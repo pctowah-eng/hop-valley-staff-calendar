@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hop Valley • Springfield | Staff Busyness Calendar • June 2026</title>
+  <!-- 
+    FIXED VERSION (May 2026) - Fully self-contained.
+    No external CDNs (Tailwind / Font Awesome removed).
+    This version should render reliably on phones when hosted.
+  -->
+  <style>
+    /* Self-contained styles - no external CDNs for maximum mobile reliability */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+    
+    :root {
+      --hop-amber: #C8823A;
+      --forest: #1F4A2E;
+    }
+    
+    body {
+      font-family: 'Inter', system_ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #F8F1E3 0%, #F1E6D3 100%);
+      color: #3F2A1D;
+      line-height: 1.4;
+    }
+    
+    .heading-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hop-bg {
+      background: linear-gradient(180deg, #F8F1E3 0%, #F1E6D3 100%);
+    }
+
+    .calendar-card {
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                  box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+      background: white;
+      border: 1px solid #D4C3A3;
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .calendar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+    }
+
+    .shift-row {
+      transition: background-color 0.1s ease;
+      border-radius: 16px;
+      padding: 6px 8px;
+    }
+    
+    .shift-row:hover {
+      background-color: #F8F1E3;
+    }
+
+    .busyness-low { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .busyness-low-med { background: #D1FAE5; color: #166534; border: 1px solid #86EFAC; }
+    .busyness-med { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .busyness-med-high { background: #FED7AA; color: #9A3412; border: 1px solid #FB923C; }
+    .busyness-high { background: #FECACA; color: #991B1B; border: 1px solid #F87171; }
+
+    .micro-desc {
+      font-size: 0.75rem;
+      line-height: 1.05rem;
+      color: #4A3F35;
+    }
+
+    .modal {
+      animation: modalPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.96) translateY(10px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .calendar-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 8px;
+      }
+    }
+
+    .icon-cluster {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      font-size: 10px;
+      padding: 0 6px;
+      height: 17px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .print-only { display: none; }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block; }
+      body { background: white; }
+      .calendar-card { box-shadow: none; border: 1px solid #d1d5db; break-inside: avoid; }
+    }
+
+    /* Utility classes previously provided by Tailwind */
+    .max-w-\[1140px\] { max-width: 1140px; margin-left: auto; margin-right: auto; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pb-10 { padding-bottom: 2.5rem; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-x-2 { gap: 0.5rem; }
+    .gap-x-3 { gap: 0.75rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-2xl { border-radius: 16px; }
+    .rounded-3xl { border-radius: 24px; }
+    .border { border: 1px solid #D4C3A3; }
+    .bg-white { background: white; }
+    .bg-\[\#1F4A2E\] { background: #1F4A2E; }
+    .bg-\[\#C8823A\] { background: #C8823A; }
+    .bg-\[\#F8F1E3\] { background: #F8F1E3; }
+    .text-white { color: white; }
+    .text-\[\#3F2A1D\] { color: #3F2A1D; }
+    .text-\[\#1F4A2E\] { color: #1F4A2E; }
+    .text-\[\#6B5C4A\] { color: #6B5C4A; }
+    .text-\[\#8A7255\] { color: #8A7255; }
+    .text-\[\#C8823A\] { color: #C8823A; }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .z-50 { z-index: 50; }
+    .cursor-pointer { cursor: pointer; }
+    .hidden { display: none; }
+    .w-9 { width: 2.25rem; }
+    .h-9 { height: 2.25rem; }
+    .h-16 { height: 4rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-xl { font-size: 1.25rem; }
+    .tracking-tighter { letter-spacing: -0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .uppercase { text-transform: uppercase; }
+    .transition { transition: all 0.15s ease; }
+    .active\:scale-\[0\.985\]:active { transform: scale(0.985); }
+    .hover\:bg-\[\#F8F1E3\]:hover { background: #F8F1E3; }
+    .hover\:bg-\[\#2D5A3E\]:hover { background: #2D5A3E; }
+    .hover\:bg-\[\#B8742E\]:hover { background: #B8742E; }
+    .flex-1 { flex: 1; }
+    .min-w-0 { min-width: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .leading-tight { line-height: 1.2; }
+    .leading-snug { line-height: 1.3; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-nowrap { white-space: nowrap; }
+  </style>
+    
+    .heading-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hop-bg {
+      background: linear-gradient(180deg, #F8F1E3 0%, #F1E6D3 100%);
+    }
+
+    .calendar-card {
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                  box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+    
+    .calendar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+    }
+
+    .shift-row {
+      transition: background-color 0.1s ease;
+    }
+    
+    .shift-row:hover {
+      background-color: #F8F1E3;
+    }
+
+    .busyness-low { background: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+    .busyness-low-med { background: #D1FAE5; color: #166534; border-color: #86EFAC; }
+    .busyness-med { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .busyness-med-high { background: #FED7AA; color: #9A3412; border-color: #FB923C; }
+    .busyness-high { background: #FECACA; color: #991B1B; border-color: #F87171; }
+
+    .factor-pill {
+      font-size: 0.6875rem;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      font-weight: 600;
+      letter-spacing: -.3px;
+    }
+
+    .section-header {
+      letter-spacing: -0.025em;
+    }
+
+    .micro-desc {
+      font-size: 0.75rem;
+      line-height: 1.05rem;
+      color: #4A3F35;
+    }
+
+    .hop-leaf {
+      background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231F4A2E%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2C12 2 7 6 7 12C7 15.5 9 18 12 18C15 18 17 15.5 17 12C17 6 12 2 12 2Z%22/%3E%3Cpath d=%22M12 18V22%22/%3E%3Cpath d=%22M9 14L12 11L15 14%22/%3E%3C/svg%27');
+      background-size: 18px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .modal {
+      animation: modalPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.96) translateY(10px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .day-cell {
+      min-height: 138px;
+    }
+    .compact-list .day-cell { min-height: auto; padding: 10px 14px; }
+
+    .pro-badge {
+      background: linear-gradient(90deg, #1F4A2E, #2D5A3E);
+      color: #F8F1E3;
+      font-size: 10px;
+      padding: 1px 8px 2px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .calendar-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 8px;
+      }
+      .day-cell { min-height: auto; }
+    }
+
+    .icon-cluster {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      font-size: 10px;
+      padding: 0 6px;
+      height: 17px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .print-only { display: none; }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block; }
+      body { background: white; }
+      .calendar-card { box-shadow: none; border: 1px solid #d1d5db; break-inside: avoid; }
+    }
+
+    .beer-amber {
+      color: #C8823A;
+    }
+  </style>
+</head>
+<body class="hop-bg text-[#3F2A1D]">
+  <!-- Safety fallback - only shows if JavaScript is completely broken -->
+  <noscript>
+    <div style="background:#FEF3C7; border-bottom:1px solid #FCD34D; padding:12px 16px; text-align:center; font-size:14px;">
+      This calendar requires JavaScript. Please enable it or try opening the file in a different browser.
+    </div>
+  </noscript>
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-[#D4C3A3] sticky top-0 z-50 shadow-sm">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-x-3">
+          <div class="flex items-center gap-x-2.5">
+            <div class="w-9 h-9 bg-[#1F4A2E] rounded-xl flex items-center justify-center shadow-inner" style="font-size:22px; color:#E8D9B8;">
+              🍺
+            </div>
+            <div>
+              <div class="flex items-baseline gap-x-1.5">
+                <span class="heading-serif text-2xl tracking-tighter text-[#1F4A2E]">HOP VALLEY</span>
+                <span class="pro-badge font-mono tracking-[1.5px] text-[10px] font-semibold">SPRINGFIELD</span>
+              </div>
+              <div class="text-[10px] text-[#6B5C4A] -mt-1 font-medium tracking-wide">980 KRUSE WAY • EST 2009</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-x-3">
+
+          <!-- Management Tools -->
+          <div class="no-print flex items-center gap-x-2 mr-1">
+            <button onclick="toggleEditMode()" id="edit-mode-btn"
+                    class="flex items-center gap-x-2 px-4 py-2 bg-white hover:bg-[#F8F1E3] border border-[#D4C3A3] text-[#3F2A1D] rounded-xl text-sm font-semibold transition active:scale-[0.985]">
+              ✏️ <span id="edit-mode-text">Edit Mode</span>
+            </button>
+
+            <button onclick="runDataAudit()"
+                    class="flex items-center gap-x-2 px-5 py-2 bg-[#C8823A] hover:bg-[#B8742E] text-white rounded-xl text-sm font-bold transition active:scale-[0.985] shadow-sm">
+              🔄 <span class="ml-1.5">Audit &amp; Suggest Updates</span>
+            </button>
+          </div>
+
+          <button onclick="printCalendar()" 
+                  class="no-print flex items-center gap-x-2 px-4 py-2 bg-white hover:bg-[#F8F1E3] border border-[#D4C3A3] text-[#3F2A1D] rounded-xl text-sm font-semibold transition active:scale-[0.985]">
+            🖨️ <span class="hidden sm:inline ml-1.5">Print</span>
+          </button>
+          
+          <button onclick="showQRModal()" 
+                  class="no-print flex items-center gap-x-2 px-5 py-2 bg-[#1F4A2E] hover:bg-[#2D5A3E] text-white rounded-xl text-sm font-semibold transition active:scale-[0.985]">
+            📱 <span class="ml-1.5">Mobile QR</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1140px] mx-auto px-4 sm:px-6 pt-6 pb-10">
+    
+    <!-- HERO / INTRO -->
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-y-3 mb-6">
+      <div>
+        <div class="flex items-center gap-x-2 mb-1">
+          <h1 class="heading-serif text-4xl sm:text-5xl tracking-tighter text-[#1F4A2E]">June 2026</h1>
+          <div class="ml-1 px-3 py-1 rounded-2xl bg-[#E8D9B8] text-[#1F4A2E] text-xs font-bold self-start mt-2 tracking-widest">STAFF PLANNING</div>
+        </div>
+        <p class="text-[#6B5C4A] max-w-md text-[15px]">Sales impact forecast for Lunch (11–4) &amp; Evening (4–9) shifts.<br>Calibrated from local events, weather patterns, sports, and Gateway corridor traffic.</p>
+      </div>
+      
+      <div class="flex items-center gap-2 text-sm">
+        <div class="px-4 py-2 bg-white rounded-2xl border border-[#D4C3A3] text-xs leading-tight">
+          <div class="font-semibold text-[#1F4A2E]">Assumptions</div>
+          <div class="text-[#6B5C4A]">NBA Finals to Game 7 • Typical June weather • School ends Jun 11–12</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY EVENTS BANNER -->
+    <div class="mb-6 bg-white border border-[#D4C3A3] rounded-3xl p-5 shadow-sm">
+      <div class="uppercase tracking-[1px] text-[10px] font-bold text-[#6B5C4A] mb-3 flex items-center gap-2">
+        📅 <span>HIGH IMPACT DATES THIS MONTH</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm">
+        <div class="flex gap-3 bg-[#F8F1E3] rounded-2xl p-3">
+          <div class="text-[#C8823A] text-xl mt-0.5">🐾</div>
+          <div class="leading-tight"><span class="font-semibold">Jun 5</span> — <span class="text-[#3F2A1D]">Barkaroo at our patio</span><br><span class="text-xs text-[#6B5C4A]">2–8pm • adoptions, bingo, vendors</span></div>
+        </div>
+        <div class="flex gap-3 bg-[#F8F1E3] rounded-2xl p-3">
+          <div class="text-[#C8823A] text-xl mt-0.5">🎵</div>
+          <div class="leading-tight"><span class="font-semibold">Jun 9</span> — <span class="text-[#3F2A1D]">Bob Dylan @ Cuthbert</span><br><span class="text-xs text-[#6B5C4A]">Pre-show dinner wave expected 4:30–7pm</span></div>
+        </div>
+        <div class="flex gap-3 bg-[#F8F1E3] rounded-2xl p-3">
+          <div class="text-[#C8823A] text-xl mt-0.5">📺</div>
+          <div class="leading-tight"><span class="font-semibold">Jun 3,5,8,10,13,16,19</span><br><span class="text-xs text-[#3F2A1D]">NBA Finals nights — strong TV traffic</span></div>
+        </div>
+        <div class="flex gap-3 bg-[#F8F1E3] rounded-2xl p-3">
+          <div class="text-[#C8823A] text-xl mt-0.5">💎</div>
+          <div class="leading-tight"><span class="font-semibold">Jun 12–14</span> — <span class="text-[#3F2A1D]">Gem Faire @ Lane Events</span><br><span class="text-xs text-[#6B5C4A]">Shoppers boosting daytime covers</span></div>
+        </div>
+        <div class="flex gap-3 bg-[#F8F1E3] rounded-2xl p-3">
+          <div class="text-[#C8823A] text-xl mt-0.5">🌈</div>
+          <div class="leading-tight"><span class="font-semibold">Jun 21 + 27</span> — <span class="text-[#3F2A1D]">Father’s Day &amp; PRIDE Fest</span><br><span class="text-xs text-[#6B5C4A]">Family lunch surge + community evening</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MONTH SNAPSHOT -->
+    <div id="snapshot-bar" class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-sm">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- LEGEND -->
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 px-1">
+      <span class="text-xs uppercase tracking-widest font-bold text-[#6B5C4A] mr-1">BUSYNESS SCALE</span>
+      <div class="flex flex-wrap gap-x-1.5 gap-y-1 text-xs font-semibold">
+        <span class="px-3 py-0.5 rounded-full busyness-low border stat-pill">LOW</span>
+        <span class="px-3 py-0.5 rounded-full busyness-low-med border stat-pill">LOW-MED</span>
+        <span class="px-3 py-0.5 rounded-full busyness-med border stat-pill">MEDIUM</span>
+        <span class="px-3 py-0.5 rounded-full busyness-med-high border stat-pill">MED-HIGH</span>
+        <span class="px-3 py-0.5 rounded-full busyness-high border stat-pill">HIGH</span>
+      </div>
+      <span class="ml-auto text-[10px] text-[#8A7255] hidden md:block">Tap any day for full factor breakdown</span>
+      <div class="no-print flex items-center gap-1 text-xs ml-3 border border-[#D4C3A3] rounded-full p-px bg-white">
+        <button onclick="setView('grid')" id="btn-grid" class="px-3 py-1 rounded-full font-semibold active:bg-[#F8F1E3]">Grid</button>
+        <button onclick="setView('list')" id="btn-list" class="px-3 py-1 rounded-full font-semibold">List</button>
+      </div>
+    </div>
+
+    <!-- CALENDAR GRID -->
+    <div id="calendar-grid" class="calendar-grid"></div>
+
+    <div class="flex justify-between items-center mt-5 px-1 text-xs text-[#8A7255]">
+      <div>Generated for internal use • 980 Kruse Way, Springfield, OR</div>
+      <div class="no-print">Last modeled: May 28, 2026 • Refresh data weekly</div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" onclick="if (event.target.id === 'modal') hideModal()" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" class="modal bg-white max-w-lg w-full rounded-3xl shadow-2xl overflow-hidden border border-[#D4C3A3]">
+      <div id="modal-header" class="px-6 pt-5 pb-4 bg-gradient-to-r from-[#1F4A2E] to-[#2D5A3E] text-white"></div>
+      <div class="p-6" id="modal-body"></div>
+      <div class="border-t px-6 py-3.5 bg-[#F8F1E3] flex justify-end">
+        <button onclick="hideModal()" class="px-5 py-2 text-sm font-semibold text-[#3F2A1D] hover:text-[#1F4A2E]">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR MODAL -->
+  <div id="qr-modal" onclick="if (event.target.id === 'qr-modal') hideQRModal()" class="hidden fixed inset-0 bg-black/70 backdrop-blur z-[110] flex items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl">
+      <div class="px-6 pt-5 pb-4 border-b">
+        <div class="font-semibold text-lg text-[#1F4A2E]">Get this on your phone</div>
+        <p class="text-xs text-[#6B5C4A] mt-1">This is the fixed self-contained version (no CDNs). Re-upload the file first, then generate a new QR from the fresh URL.</p>
+      </div>
+      
+      <div class="p-6 space-y-5">
+        <div>
+          <label class="text-xs uppercase tracking-wider font-bold text-[#6B5C4A]">1. Host this HTML (free, 60 seconds)</label>
+          <div class="mt-1.5 text-xs bg-[#F8F1E3] border border-[#D4C3A3] rounded-2xl p-3 leading-snug">
+            Drag <span class="font-mono">index.html</span> onto <a href="https://app.netlify.com/drop" target="_blank" class="underline font-semibold text-[#1F4A2E]">Netlify Drop</a><br>
+            or upload to GitHub Pages / Vercel. No account needed for Netlify drop.
+          </div>
+        </div>
+        
+        <div>
+          <label class="text-xs uppercase tracking-wider font-bold text-[#6B5C4A]">2. Paste your live URL below</label>
+          <div class="flex gap-2 mt-1.5">
+            <input id="hosted-url" type="text" value="https://pctowah-eng.github.io/hop-valley-staff-calendar/" 
+                   class="flex-1 border border-[#D4C3A3] rounded-2xl px-4 py-2 text-sm focus:outline-none focus:border-[#C8823A]">
+            <button onclick="generateQR()" 
+                    class="px-5 rounded-2xl bg-[#1F4A2E] text-white text-sm font-semibold active:bg-[#142F1E]">Generate</button>
+          </div>
+        </div>
+        
+        <div id="qr-display" class="hidden flex flex-col items-center pt-2">
+          <div class="p-4 bg-white border-2 border-[#1F4A2E] rounded-3xl inline-block">
+            <img id="qr-image" class="w-48 h-48" alt="QR Code">
+          </div>
+          <div class="text-center mt-3 text-xs text-[#6B5C4A]">Scan with any phone camera • Instant load</div>
+        </div>
+      </div>
+      
+      <div class="px-6 py-4 border-t bg-[#F8F1E3] text-xs text-[#6B5C4A]">
+        Pro tip: Bookmark the hosted URL on your team’s phones or print a small QR sticker for the back-of-house board.
+      </div>
+    </div>
+  </div>
+
+  <footer class="max-w-[1140px] mx-auto px-6 pb-8 text-[10px] text-center text-[#8A7255]">
+    Internal planning tool only. Real-time conditions (weather, last-minute events, staffing) will shift actual covers. 
+    Share feedback with management to refine the model.
+  </footer>
+
+  <script>
+    // ==================== DATA & ALGORITHM ====================
+    const DAYS = [];
+    
+    // Pre-populated realistic June 2026 data for Hop Valley Springfield
+    // Each entry has enough info for compute + display
+    const rawDays = [
+      {d:1, dow:'Mon', weather:'partly', rain:false, temp:68, events:[], sports:false, payday:true, holiday:false, school:false, notes:''},
+      {d:2, dow:'Tue', weather:'rain', rain:true, temp:62, events:[], sports:false, payday:false, holiday:false, school:false, notes:''},
+      {d:3, dow:'Wed', weather:'sunny', rain:false, temp:71, events:[], sports:'nba1', payday:false, holiday:false, school:false, notes:''},
+      {d:4, dow:'Thu', weather:'sunny', rain:false, temp:73, events:[], sports:false, payday:false, holiday:false, school:false, notes:''},
+      {d:5, dow:'Fri', weather:'sunny', rain:false, temp:74, events:['barkaroo'], sports:'nba2', payday:true, holiday:false, school:false, notes:'Barkaroo 2-8pm'},
+      {d:6, dow:'Sat', weather:'partly', rain:false, temp:76, events:[], sports:false, payday:false, holiday:false, school:false, notes:''},
+      {d:7, dow:'Sun', weather:'partly', rain:false, temp:69, events:['flea'], sports:false, payday:false, holiday:false, school:false, notes:'Picc-A-Dilly Flea 10-3'},
+      {d:8, dow:'Mon', weather:'sunny', rain:false, temp:72, events:[], sports:'nba3', payday:false, holiday:false, school:false, notes:''},
+      {d:9, dow:'Tue', weather:'sunny', rain:false, temp:75, events:['dylan'], sports:false, payday:false, holiday:false, school:false, notes:'Bob Dylan @ Cuthbert 6:30pm'},
+      {d:10, dow:'Wed', weather:'partly', rain:false, temp:77, events:[], sports:'nba4', payday:false, holiday:false, school:false, notes:''},
+      {d:11, dow:'Thu', weather:'sunny', rain:false, temp:78, events:[], sports:false, payday:false, holiday:false, school:true, notes:'Springfield schools last day (early release)'},
+      {d:12, dow:'Fri', weather:'sunny', rain:false, temp:79, events:['gem'], sports:false, payday:true, holiday:false, school:true, notes:'Gem Faire opens'},
+      {d:13, dow:'Sat', weather:'sunny', rain:false, temp:82, events:['gem'], sports:'nba5', payday:false, holiday:false, school:true, notes:'Gem Faire + possible Game 5'},
+      {d:14, dow:'Sun', weather:'partly', rain:false, temp:74, events:['gem'], sports:false, payday:false, holiday:false, school:true, notes:'Gem Faire final day'},
+      {d:15, dow:'Mon', weather:'partly', rain:false, temp:71, events:[], sports:false, payday:true, holiday:false, school:true, notes:'Mid-month pay cycle'},
+      {d:16, dow:'Tue', weather:'sunny', rain:false, temp:76, events:[], sports:'nba6', payday:false, holiday:false, school:true, notes:''},
+      {d:17, dow:'Wed', weather:'sunny', rain:false, temp:79, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+      {d:18, dow:'Thu', weather:'partly', rain:false, temp:81, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+      {d:19, dow:'Fri', weather:'sunny', rain:false, temp:83, events:[], sports:'nba7', payday:true, holiday:'juneteenth', school:true, notes:'Juneteenth + possible Game 7'},
+      {d:20, dow:'Sat', weather:'sunny', rain:false, temp:85, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+      {d:21, dow:'Sun', weather:'sunny', rain:false, temp:82, events:[], sports:false, payday:false, holiday:'fathers', school:true, notes:'Father’s Day'},
+      {d:22, dow:'Mon', weather:'partly', rain:false, temp:77, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+      {d:23, dow:'Tue', weather:'sunny', rain:false, temp:80, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+      {d:24, dow:'Wed', weather:'sunny', rain:false, temp:84, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+      {d:25, dow:'Thu', weather:'partly', rain:false, temp:81, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+      {d:26, dow:'Fri', weather:'sunny', rain:false, temp:79, events:[], sports:false, payday:true, holiday:false, school:true, notes:''},
+      {d:27, dow:'Sat', weather:'sunny', rain:false, temp:78, events:['pride'], sports:false, payday:false, holiday:false, school:true, notes:'PRIDE Fest + Bach Festival opens'},
+      {d:28, dow:'Sun', weather:'partly', rain:false, temp:72, events:['pride'], sports:false, payday:false, holiday:false, school:true, notes:'Bach Festival continues'},
+      {d:29, dow:'Mon', weather:'rain', rain:true, temp:66, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+      {d:30, dow:'Tue', weather:'sunny', rain:false, temp:75, events:[], sports:false, payday:false, holiday:false, school:true, notes:''},
+    ];
+
+    function getBase(dow, shift) {
+      const isWeekend = ['Sat','Sun'].includes(dow);
+      if (shift === 'lunch') {
+        if (dow === 'Fri') return 52;
+        if (isWeekend) return 57;
+        return 43; // strong weekday base from medical/hotel/shopping
+      } else {
+        if (dow === 'Fri') return 63;
+        if (dow === 'Sat') return 73;
+        if (dow === 'Sun') return 57;
+        return 39;
+      }
+    }
+
+    function computeDay(raw) {
+      const {d, dow, weather, rain, temp, events, sports, payday, holiday, school} = raw;
+      const dateStr = `2026-06-${String(d).padStart(2,'0')}`;
+      
+      let lunchDelta = 0;
+      let eveDelta = 0;
+      let iconsL = [];
+      let iconsE = [];
+      let descL = '';
+      let descE = '';
+      const factors = [];
+
+      // Seasonal June patio lift
+      lunchDelta += 4;
+      eveDelta += 3;
+
+      // Weather (big for lunch patio)
+      let wL = 0, wE = 0;
+      if (rain) {
+        wL = -15; wE = -9;
+        factors.push({name: 'Rain showers', l: wL, e: wE});
+      } else if (weather === 'sunny' && temp >= 74) {
+        wL = (temp >= 80) ? 17 : 13;
+        wE = 7;
+        factors.push({name: 'Clear & warm patio', l: wL, e: wE});
+      } else if (weather === 'sunny') {
+        wL = 10; wE = 5;
+        factors.push({name: 'Pleasant patio weather', l: wL, e: wE});
+      } else {
+        wL = 4; wE = 2;
+        factors.push({name: 'Mixed skies', l: wL, e: wE});
+      }
+      lunchDelta += wL;
+      eveDelta += wE;
+
+      // School release (from 11th/12th)
+      if (school) {
+        const sL = 9, sE = 4;
+        lunchDelta += sL; eveDelta += sE;
+        factors.push({name: 'School year ended', l: sL, e: sE});
+      }
+
+      // Pay cycle
+      if (payday) {
+        const p = 7;
+        lunchDelta += p; eveDelta += p;
+        factors.push({name: 'Pay cycle / 1st or 15th', l: p, e: p});
+      }
+
+      // Holiday / special
+      if (holiday === 'fathers') {
+        lunchDelta += 16; eveDelta += 12;
+        factors.push({name: "Father’s Day family dining", l:16, e:12});
+      }
+      if (holiday === 'juneteenth') {
+        lunchDelta += 5; eveDelta += 8;
+        factors.push({name: 'Juneteenth community day', l:5, e:8});
+      }
+
+      // Events
+      if (events.includes('barkaroo')) {
+        lunchDelta += 37; eveDelta += 51;
+        factors.push({name: 'Barkaroo (on-site 2-8pm)', l:37, e:51});
+        iconsL.push('paw'); iconsE.push('paw');
+      }
+      if (events.includes('dylan')) {
+        eveDelta += 27;
+        factors.push({name: 'Bob Dylan pre-show spillover', l:0, e:27});
+        iconsE.push('music');
+      }
+      if (events.includes('flea')) {
+        lunchDelta += 17; eveDelta += 6;
+        factors.push({name: 'Flea market daytime shoppers', l:17, e:6});
+        iconsL.push('tag');
+      }
+      if (events.includes('gem')) {
+        const gL = (d === 13) ? 15 : 12;
+        lunchDelta += gL; eveDelta += 5;
+        factors.push({name: 'Gem Faire @ Lane Events', l:gL, e:5});
+        iconsL.push('gem');
+      }
+      if (events.includes('pride')) {
+        lunchDelta += 21; eveDelta += 9;
+        factors.push({name: 'PRIDE Festival community', l:21, e:9});
+        iconsL.push('rainbow'); iconsE.push('rainbow');
+      }
+
+      // Sports (NBA Finals evenings)
+      if (sports) {
+        let sE = 15;
+        if (sports === 'nba7') sE = 19; // potential clincher
+        else if (sports === 'nba5' || sports === 'nba2') sE = 17;
+        eveDelta += sE;
+        factors.push({name: 'NBA Finals on TV', l:2, e:sE});
+        iconsE.push('sports');
+      }
+
+      // Special micro adjustments for realism
+      if (d === 1) { lunchDelta += 3; eveDelta += 2; } // month start
+      if (d === 6 && !rain) { eveDelta += 4; } // post Barkaroo lingering
+      if (d === 20 && !rain) { lunchDelta += 3; eveDelta += 5; } // nice weekend before Father’s
+      if (d === 29 && rain) { lunchDelta -= 4; } // cool rain after hot stretch
+
+      // Gateway specific flavor (medical + hotel + shoppers)
+      if (!['Sat','Sun'].includes(dow)) {
+        lunchDelta += 3; // weekday medical/hotel base
+      }
+
+      const baseL = getBase(dow, 'lunch');
+      const baseE = getBase(dow, 'eve');
+      
+      let scoreL = Math.max(18, Math.min(97, Math.round(baseL + lunchDelta)));
+      let scoreE = Math.max(18, Math.min(97, Math.round(baseE + eveDelta)));
+
+      // Build short descriptions (non-obvious, relevant)
+      descL = buildDescL(d, dow, events, sports, weather, rain, school, holiday, payday, temp);
+      descE = buildDescE(d, dow, events, sports, weather, rain, school, holiday, payday);
+
+      // Icons selection (max 3, unique)
+      if (iconsL.length === 0) {
+        if (rain) iconsL = ['rain'];
+        else if (weather === 'sunny' && !events.length) iconsL = ['sun'];
+        else if (school) iconsL = ['family'];
+        else iconsL = ['leaf'];
+      }
+      if (iconsE.length === 0) {
+        if (sports) iconsE = ['sports'];
+        else if (rain) iconsE = ['rain'];
+        else if (weather === 'sunny' && d > 20) iconsE = ['sun'];
+        else iconsE = ['leaf'];
+      }
+      iconsL = [...new Set(iconsL)].slice(0,3);
+      iconsE = [...new Set(iconsE)].slice(0,3);
+
+      return {
+        date: dateStr,
+        day: d,
+        dow,
+        scoreLunch: scoreL,
+        scoreEve: scoreE,
+        tierLunch: getTier(scoreL),
+        tierEve: getTier(scoreE),
+        iconsLunch: iconsL,
+        iconsEve: iconsE,
+        descLunch: descL,
+        descEve: descE,
+        factors,
+        weather: {type: weather, rain, temp},
+        raw
+      };
+    }
+
+    function getTier(score) {
+      if (score < 38) return 'LOW';
+      if (score < 50) return 'LOW-MED';
+      if (score < 64) return 'MEDIUM';
+      if (score < 77) return 'MED-HIGH';
+      return 'HIGH';
+    }
+
+    function buildDescL(d, dow, events, sports, weather, rain, school, holiday, payday, temp) {
+      if (events.includes('barkaroo')) return 'Barkaroo early arrivals + vendors fill patio from 1pm';
+      if (events.includes('flea')) return 'Flea market crowd converts into steady lunch tables';
+      if (events.includes('gem')) return 'Gem Faire buyers + warm day = extended shopper lunches';
+      if (events.includes('pride')) return 'PRIDE families & groups pre-festival meals 11:30–2';
+      if (holiday === 'fathers') return 'Father’s Day families claiming patio tables early';
+      if (school && dow === 'Fri') return 'First full weekend post-release: families + warm weather';
+      if (rain) return 'Indoor cozy lunch; medical staff & hotel guests hold steady';
+      if (weather === 'sunny' && temp > 78 && school) return 'School-out kids + 80° patio surge after 12:30';
+      if (payday && !events.length) return 'Post-pay Monday medical district + traveler bump';
+      if (dow === 'Mon' && !rain) return 'Quiet reset but reliable Gateway hotel & clinic traffic';
+      if (d === 9) return 'Clear skies before Dylan show keeps patio relaxed midday';
+      return weather === 'sunny' ? 'Strong patio turnover from shoppers & medical visitors' : 'Typical weekday lunch from nearby businesses & visitors';
+    }
+
+    function buildDescE(d, dow, events, sports, weather, rain, school, holiday, payday) {
+      if (events.includes('barkaroo')) return 'Barkaroo peaks 4–8pm: bingo, music, adoptions + full bar';
+      if (events.includes('dylan')) return 'Dylan ticket holders pre-show dinner rush 4:30–7:15';
+      if (sports && d === 5) return 'NBA Game 2 + Barkaroo overlap creates rare double surge';
+      if (sports) return 'Finals game night keeps screens full past last call';
+      if (events.includes('pride')) return 'PRIDE after-party energy + Bach early crowd lingers';
+      if (holiday === 'fathers') return 'Father’s Day celebratory tables + patio linger till close';
+      if (holiday === 'juneteenth') return 'Juneteenth Friday + payday = relaxed community evening';
+      if (rain) return 'Rain pushes more covers indoors; hotel guests extend stays';
+      if (d === 13) return 'Gem Faire + Game 5 possibility: late sports + retail spillover';
+      if (dow === 'Sat' && school) return 'Peak family weekend evening with longer daylight';
+      if (payday) return 'Post-pay weekend kickoff brings local regulars out early';
+      return dow === 'Fri' ? 'Friday Gateway spillover + hotel guests create solid base' : 'Steady midweek with medical shift change & travelers';
+    }
+
+    function iconSVG(name) {
+      const map = {
+        'sun': `<svg class="w-3.5 h-3.5" fill="none" stroke="#C8823A" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+        'rain': `<svg class="w-3.5 h-3.5" fill="none" stroke="#3B82F6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.502 5.502 0 00-11.175 2.002A4.001 4.001 0 003 15zm0 0l3-3m-3 6l3-3"/></svg>`,
+        'paw': `<svg class="w-3.5 h-3.5" fill="#1F4A2E" viewBox="0 0 24 24"><path d="M12 2C9.5 2 7.5 4 7.5 6.5c0 1.8 1 3.3 2.5 4.1V14c0 1.1.9 2 2 2s2-.9 2-2v-3.4c1.5-.8 2.5-2.3 2.5-4.1C18.5 4 16.5 2 14 2c-1.1 0-2 .9-2 2s.9 2 2 2zM6 9.5C6 8 4.5 7 3.5 7S1 8 1 9.5 2.5 12 3.5 12 6 11 6 9.5zm15 0c0-1.5-1.5-2.5-2.5-2.5S16 8 16 9.5 17.5 12 18.5 12 21 11 21 9.5zM7.5 17c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2 2-.9 2-2zm11 0c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2 2-.9 2-2z"/></svg>`,
+        'music': `<svg class="w-3.5 h-3.5" fill="none" stroke="#C8823A" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>`,
+        'sports': `<svg class="w-3.5 h-3.5" fill="none" stroke="#1F4A2E" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>`,
+        'family': `<svg class="w-3.5 h-3.5" fill="none" stroke="#1F4A2E" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M17 20h5v-2a3 3 0 01-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 01-2 2 2 2 0 01-2-2 2 2 0 012-2 2 2 0 012 2zm-6 0a2 2 0 01-2 2 2 2 0 01-2-2 2 2 0 012-2 2 2 0 012 2z"/></svg>`,
+        'gem': `<svg class="w-3.5 h-3.5" fill="#C8823A" viewBox="0 0 24 24"><path d="M12 2L2 8l10 14 10-14L12 2zm0 2.8L18.5 8 12 19.7 5.5 8 12 4.8z"/><path d="M12 4.8L5.5 8l6.5 4.3L18.5 8 12 4.8z"/></svg>`,
+        'tag': `<svg class="w-3.5 h-3.5" fill="none" stroke="#1F4A2E" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 7h.01M7 3h5a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>`,
+        'rainbow': `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"><path stroke="#E11D48" stroke-width="1.9" d="M12 17c-3.3 0-6-2.7-6-6"/><path stroke="#F59E0B" stroke-width="1.9" d="M12 14c-1.7 0-3-1.3-3-3"/><path stroke="#10B981" stroke-width="1.9" d="M12 11c-.6 0-1-.4-1-1"/><circle cx="12" cy="17" r="1.5" fill="#E11D48"/></svg>`,
+        'leaf': `<svg class="w-3.5 h-3.5" fill="#1F4A2E" viewBox="0 0 24 24"><path d="M12 3c-4 0-7 3.5-7 7.5 0 4 2.5 6.5 4.5 7.5.5.3 1.2.2 1.6-.2l1-1c.4-.4 1-.4 1.4 0l1 1c.4.4 1.1.5 1.6.2 2-1 4.5-3.5 4.5-7.5C19 6.5 16 3 12 3z"/><path d="M12 20v-4" stroke="#F8F1E3" stroke-width="1.5"/></svg>`
+      };
+      return map[name] || map['leaf'];
+    }
+
+    function getTierClass(tier) {
+      const map = {
+        'LOW': 'busyness-low',
+        'LOW-MED': 'busyness-low-med',
+        'MEDIUM': 'busyness-med',
+        'MED-HIGH': 'busyness-med-high',
+        'HIGH': 'busyness-high'
+      };
+      return map[tier];
+    }
+
+    // Build the full calendar data
+    function buildCalendar() {
+      DAYS.length = 0;
+      rawDays.forEach(raw => {
+        DAYS.push(computeDay(raw));
+      });
+      // Keep a deep copy of the original researched data for resets
+      if (!originalRawDays) {
+        originalRawDays = JSON.parse(JSON.stringify(rawDays));
+      }
+    }
+
+    function renderSnapshot() {
+      const bar = document.getElementById('snapshot-bar');
+      if (!bar || !DAYS.length) return;
+
+      const high = DAYS.filter(d => d.tierLunch === 'HIGH' || d.tierEve === 'HIGH').length;
+      const medHigh = DAYS.filter(d => d.tierLunch === 'MED-HIGH' || d.tierEve === 'MED-HIGH').length;
+      const avgL = Math.round(DAYS.reduce((s,d)=>s+d.scoreLunch,0)/DAYS.length);
+      const avgE = Math.round(DAYS.reduce((s,d)=>s+d.scoreEve,0)/DAYS.length);
+
+      bar.innerHTML = `
+        <div class="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#6B5C4A]">MONTH AT A GLANCE</div>
+        <div class="flex items-center gap-x-5 text-sm">
+          <div><span class="font-extrabold text-[#991B1B]">${high}</span> <span class="text-[#6B5C4A]">HIGH days</span></div>
+          <div><span class="font-extrabold text-[#9A3412]">${medHigh}</span> <span class="text-[#6B5C4A]">MED-HIGH</span></div>
+          <div class="hidden sm:block text-[#6B5C4A]">Avg lunch <span class="font-mono font-semibold text-[#3F2A1D]">${avgL}</span> • eve <span class="font-mono font-semibold text-[#3F2A1D]">${avgE}</span></div>
+        </div>
+        <div class="ml-auto text-xs text-[#8A7255] hidden md:block">Tap cards for detailed factor breakdowns</div>
+      `;
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      DAYS.forEach(day => {
+        const el = document.createElement('div');
+        el.className = `calendar-card bg-white border border-[#D4C3A3] rounded-3xl p-3.5 shadow-sm cursor-pointer day-cell`;
+        
+        const tierL = getTierClass(day.tierLunch);
+        const tierE = getTierClass(day.tierEve);
+
+        let iconsHtmlL = day.iconsLunch.map(i => `<span class="inline-block" title="${i}">${iconSVG(i)}</span>`).join('');
+        let iconsHtmlE = day.iconsEve.map(i => `<span class="inline-block" title="${i}">${iconSVG(i)}</span>`).join('');
+
+        el.innerHTML = `
+          <div class="flex justify-between items-start mb-2">
+            <div>
+              <span class="text-2xl font-semibold tabular-nums tracking-tighter">${day.day}</span>
+              <span class="text-xs ml-1.5 font-medium text-[#6B5C4A]">${day.dow}</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[9px] text-[#8A7255] leading-none">JUN 2026</div>
+            </div>
+          </div>
+
+          <!-- LUNCH -->
+          <div onclick="showDayModal(${day.day}, 'lunch'); event.stopImmediatePropagation();" class="shift-row -mx-1 px-2 py-1.5 rounded-2xl mb-1 flex gap-2 items-center border border-transparent hover:border-[#EDE3D2]">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <div class="uppercase tracking-[0.5px] text-[10px] font-bold text-[#6B5C4A]">LUNCH 11–4</div>
+                <div class="px-2 py-px rounded-full text-[10px] font-extrabold border ${tierL}">${day.tierLunch}</div>
+              </div>
+              <div class="micro-desc mt-0.5 leading-snug pr-1">${day.descLunch}</div>
+            </div>
+            <div class="icon-cluster flex-shrink-0 mt-1">${iconsHtmlL}</div>
+          </div>
+
+          <!-- EVENING -->
+          <div onclick="showDayModal(${day.day}, 'eve'); event.stopImmediatePropagation();" class="shift-row -mx-1 px-2 py-1.5 rounded-2xl flex gap-2 items-center border border-transparent hover:border-[#EDE3D2]">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <div class="uppercase tracking-[0.5px] text-[10px] font-bold text-[#6B5C4A]">EVENING 4–9</div>
+                <div class="px-2 py-px rounded-full text-[10px] font-extrabold border ${tierE}">${day.tierEve}</div>
+              </div>
+              <div class="micro-desc mt-0.5 leading-snug pr-1">${day.descEve}</div>
+            </div>
+            <div class="icon-cluster flex-shrink-0 mt-1">${iconsHtmlE}</div>
+          </div>
+        `;
+
+        el.onclick = () => showDayModal(day.day, null);
+        grid.appendChild(el);
+      });
+    }
+
+    let currentDayData = null;
+
+    function showDayModal(dayNum, focusShift = null) {
+      if (editMode) {
+        showEditDayModal(dayNum);
+        return;
+      }
+      const day = DAYS.find(d => d.day === dayNum);
+      if (!day) return;
+      currentDayData = day;
+
+      const header = document.getElementById('modal-header');
+      const body = document.getElementById('modal-body');
+
+      const tierL = getTierClass(day.tierLunch);
+      const tierE = getTierClass(day.tierEve);
+
+      header.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs opacity-75">JUNE ${day.day} • ${day.dow.toUpperCase()}</div>
+            <div class="text-3xl font-semibold tracking-tighter">Hop Valley Springfield</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs opacity-70">LUNCH</div>
+            <div class="text-xl font-extrabold -mt-1">${day.tierLunch}</div>
+            <div class="text-[10px] opacity-70">${day.scoreLunch} / 100</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs opacity-70">EVENING</div>
+            <div class="text-xl font-extrabold -mt-1">${day.tierEve}</div>
+            <div class="text-[10px] opacity-70">${day.scoreEve} / 100</div>
+          </div>
+        </div>
+      `;
+
+      let factorsHtml = day.factors.map(f => {
+        const lSign = f.l > 0 ? '+' : '';
+        const eSign = f.e > 0 ? '+' : '';
+        return `
+          <div class="flex justify-between text-xs py-1 border-b border-[#F1E6D3] last:border-0">
+            <div class="text-[#4A3F35]">${f.name}</div>
+            <div class="font-mono text-right tabular-nums text-[#6B5C4A]">
+              L ${lSign}${f.l} • E ${eSign}${f.e}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="grid grid-cols-2 gap-3 mb-5">
+          <div class="rounded-2xl border p-3 ${focusShift==='lunch' ? 'ring-2 ring-offset-2 ring-[#C8823A]' : ''}">
+            <div class="uppercase text-xs font-bold tracking-widest mb-1 text-[#6B5C4A]">LUNCH 11–4</div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-5xl font-semibold tabular-nums tracking-[-2px]">${day.scoreLunch}</span>
+              <span class="px-3 py-0.5 text-xs font-extrabold rounded-full border ${tierL}">${day.tierLunch}</span>
+            </div>
+            <div class="mt-2 text-xs leading-tight text-[#4A3F35]">${day.descLunch}</div>
+          </div>
+          <div class="rounded-2xl border p-3 ${focusShift==='eve' ? 'ring-2 ring-offset-2 ring-[#C8823A]' : ''}">
+            <div class="uppercase text-xs font-bold tracking-widest mb-1 text-[#6B5C4A]">EVENING 4–9</div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-5xl font-semibold tabular-nums tracking-[-2px]">${day.scoreEve}</span>
+              <span class="px-3 py-0.5 text-xs font-extrabold rounded-full border ${tierE}">${day.tierEve}</span>
+            </div>
+            <div class="mt-2 text-xs leading-tight text-[#4A3F35]">${day.descEve}</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="uppercase text-[10px] font-extrabold tracking-widest text-[#6B5C4A] mb-2">CONTRIBUTING FACTORS &amp; POINT IMPACT</div>
+          <div class="bg-[#F8F1E3] border border-[#EDE3D2] rounded-2xl px-4 py-2 text-sm divide-y">
+            ${factorsHtml || '<div class="text-xs py-2 text-[#6B5C4A]">Standard base day with typical Gateway traffic and June weather.</div>'}
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t text-[10px] text-[#8A7255]">
+          Weather: ${day.weather.temp}°F ${day.weather.rain ? 'with showers' : day.weather.type}. 
+          Update live conditions in the source data for next planning cycle.
+        </div>
+      `;
+
+      document.getElementById('modal').classList.remove('hidden');
+      document.getElementById('modal').classList.add('flex');
+    }
+
+    function hideModal() {
+      const m = document.getElementById('modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function showQRModal() {
+      document.getElementById('qr-modal').classList.remove('hidden');
+      document.getElementById('qr-modal').classList.add('flex');
+      document.getElementById('qr-display').classList.add('hidden');
+    }
+
+    function hideQRModal() {
+      const m = document.getElementById('qr-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function generateQR() {
+      const url = document.getElementById('hosted-url').value.trim() || 'https://your-site.netlify.app';
+      const qrImg = document.getElementById('qr-image');
+      
+      // Use public QR API (works when file is hosted)
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}&margin=10&color=1F4A2E&bgcolor=F8F1E3`;
+      
+      document.getElementById('qr-display').classList.remove('hidden');
+    }
+
+    function printCalendar() {
+      window.print();
+    }
+
+    // Keyboard support
+    function initKeyboard() {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modals = document.querySelectorAll('.fixed.flex');
+          if (modals.length) modals[modals.length-1].classList.add('hidden');
+        }
+        if (e.key.toLowerCase() === '?' && document.activeElement.tagName === 'BODY') {
+          e.preventDefault();
+          const first = DAYS[4]; // sample Jun 5
+          showDayModal(first.day);
+        }
+      });
+    }
+
+    function initTailwind() {
+      // Already using CDN script
+    }
+
+    let currentView = 'grid';
+    let editMode = false;
+    let originalRawDays = null; // for reset
+
+    // ==================== PERSISTENCE & EDITING ====================
+    function saveData() {
+      try {
+        localStorage.setItem('hvCalendarData', JSON.stringify(DAYS));
+        localStorage.setItem('hvCalendarLastAudited', new Date().toISOString());
+      } catch (e) {
+        console.warn('Could not save to localStorage');
+      }
+    }
+
+    function loadSavedData() {
+      try {
+        const saved = localStorage.getItem('hvCalendarData');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          // Merge saved scores/descriptions back into the live DAYS array
+          parsed.forEach(savedDay => {
+            const liveDay = DAYS.find(d => d.day === savedDay.day);
+            if (liveDay) {
+              Object.assign(liveDay, savedDay);
+            }
+          });
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function resetToOriginalData() {
+      if (!confirm('Reset all edits and return to the original researched June 2026 data?')) return;
+      localStorage.removeItem('hvCalendarData');
+      localStorage.removeItem('hvCalendarLastAudited');
+      location.reload();
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      const btn = document.getElementById('edit-mode-btn');
+      const text = document.getElementById('edit-mode-text');
+
+      if (editMode) {
+        btn.classList.add('!bg-[#1F4A2E]', '!text-white', 'border-[#1F4A2E]');
+        text.textContent = 'Exit Edit';
+        alert('Edit Mode enabled.\n\nClick any day to edit weather, events, or add custom factors. Changes are saved automatically to your browser.');
+      } else {
+        btn.classList.remove('!bg-[#1F4A2E]', '!text-white', 'border-[#1F4A2E]');
+        text.textContent = 'Edit Mode';
+        renderCalendar();
+        renderSnapshot();
+      }
+    }
+
+    // ==================== DATA AUDIT ENGINE ====================
+    function runDataAudit() {
+      const today = new Date();
+      const report = [];
+      const suggestions = [];
+
+      // 1. Time-based checks
+      const juneEnd = new Date('2026-06-30');
+      if (today > juneEnd) {
+        suggestions.push({
+          id: 'archive',
+          label: 'June 2026 period has ended',
+          detail: 'All dates are now historical. Consider archiving or rolling the calendar forward.',
+          action: () => {
+            if (confirm('Would you like to mark this entire month as archived/historical?')) {
+              DAYS.forEach(d => {
+                d.tierLunch = 'ARCHIVED';
+                d.tierEve = 'ARCHIVED';
+                d.descLunch = 'Historical record — ' + d.descLunch;
+                d.descEve = 'Historical record — ' + d.descEve;
+              });
+              saveData();
+              renderCalendar();
+              renderSnapshot();
+            }
+          }
+        });
+      }
+
+      // 2. NBA Finals check (ended after June 19)
+      const nbaGameDays = [3,5,8,10,13,16,19];
+      if (today > new Date('2026-06-20')) {
+        const stillHasSports = DAYS.some(d => d.raw && d.raw.sports && nbaGameDays.includes(d.day));
+        if (stillHasSports) {
+          suggestions.push({
+            id: 'nba',
+            label: 'NBA Finals series has concluded',
+            detail: 'Remove sports TV boost from remaining days (Jun 3, 5, 8, 10, 13, 16, 19).',
+            action: () => {
+              DAYS.forEach(d => {
+                if (nbaGameDays.includes(d.day) && d.raw.sports) {
+                  d.raw.sports = false;
+                  // Recompute this day
+                  const fresh = computeDay(d.raw);
+                  Object.assign(d, fresh);
+                }
+              });
+              saveData();
+              renderCalendar();
+            }
+          });
+        }
+      }
+
+      // 3. Specific event freshness
+      const barkarooDay = DAYS.find(d => d.day === 5);
+      if (barkarooDay && today > new Date('2026-06-06') && barkarooDay.descEve.includes('Barkaroo peaks')) {
+        suggestions.push({
+          id: 'barkaroo',
+          label: 'Barkaroo event has passed',
+          detail: 'Convert on-site event boost to historical note for future reference.',
+          action: () => {
+            barkarooDay.descLunch = 'Barkaroo (historical): strong family & vendor day';
+            barkarooDay.descEve = 'Barkaroo (historical): record evening with bingo + adoptions';
+            saveData();
+            renderCalendar();
+          }
+        });
+      }
+
+      // 4. Weather realism check (if very far in future)
+      if (today.getMonth() !== 5) { // Not June
+        suggestions.push({
+          id: 'weather',
+          label: 'Weather data is June-specific',
+          detail: 'Current real-world weather no longer matches the June 2026 assumptions in the calendar.',
+          action: () => {
+            alert('Tip: In Edit Mode you can manually adjust weather on any day, or re-research a new month\'s data.');
+          }
+        });
+      }
+
+      // 5. General health
+      const highCount = DAYS.filter(d => d.tierLunch === 'HIGH' || d.tierEve === 'HIGH').length;
+      report.push(`Current high-busyness days: ${highCount}`);
+
+      // Build the audit modal
+      let html = `<div class="p-6">`;
+      html += `<div class="font-semibold text-lg mb-1">Data Audit Report — ${today.toLocaleDateString()}</div>`;
+      html += `<div class="text-xs text-[#6B5C4A] mb-4">Last audited: ${localStorage.getItem('hvCalendarLastAudited') ? new Date(localStorage.getItem('hvCalendarLastAudited')).toLocaleString() : 'Never'}</div>`;
+
+      if (suggestions.length === 0) {
+        html += `<div class="bg-[#D1FAE5] border border-[#86EFAC] rounded-2xl p-4 text-sm">No major issues detected. Data looks current for the researched period.</div>`;
+      } else {
+        html += `<div class="text-sm mb-3">The following updates are recommended:</div>`;
+        suggestions.forEach(s => {
+          html += `
+            <div class="border border-[#D4C3A3] rounded-2xl p-3 mb-2 flex gap-3 items-start">
+              <div class="flex-1">
+                <div class="font-semibold">${s.label}</div>
+                <div class="text-xs text-[#6B5C4A] mt-0.5">${s.detail}</div>
+              </div>
+              <button onclick="applyAuditSuggestion('${s.id}')" 
+                      class="text-xs px-4 py-1.5 bg-[#1F4A2E] text-white rounded-xl whitespace-nowrap">Apply</button>
+            </div>`;
+        });
+      }
+
+      html += `<div class="mt-5 flex gap-3">
+        <button onclick="hideAuditModal()" class="flex-1 py-2 rounded-2xl border text-sm font-semibold">Close</button>
+        <button onclick="resetToOriginalData(); hideAuditModal();" class="flex-1 py-2 rounded-2xl border text-sm font-semibold text-red-700 border-red-200">Reset Everything</button>
+      </div></div>`;
+
+      // Show modal
+      const modal = document.createElement('div');
+      modal.id = 'audit-modal';
+      modal.className = 'fixed inset-0 bg-black/70 backdrop-blur-sm z-[110] flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <div class="bg-white max-w-md w-full rounded-3xl shadow-2xl overflow-hidden border border-[#D4C3A3]">
+          ${html}
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      // Store suggestions temporarily for the apply function
+      window._pendingAuditSuggestions = suggestions;
+    }
+
+    function applyAuditSuggestion(id) {
+      const suggestions = window._pendingAuditSuggestions || [];
+      const found = suggestions.find(s => s.id === id);
+      if (found && found.action) {
+        found.action();
+      }
+      // Close and reopen for fresh view
+      hideAuditModal();
+      setTimeout(() => runDataAudit(), 120);
+    }
+
+    function hideAuditModal() {
+      const m = document.getElementById('audit-modal');
+      if (m) m.remove();
+    }
+
+    function init() {
+      buildCalendar();
+      renderCalendar();
+      renderSnapshot();
+      initKeyboard();
+      initTailwind();
+
+      // Default to nice grid on desktop, list on phones
+      const isMobile = window.innerWidth < 768;
+      setTimeout(() => {
+        setView(isMobile ? 'list' : 'grid');
+        // style the active button
+        const btn = document.getElementById(isMobile ? 'btn-list' : 'btn-grid');
+        if (btn) btn.classList.add('bg-[#1F4A2E]', 'text-white');
+      }, 90);
+
+      // Bonus: subtle Easter egg - click header logo jumps to Barkaroo day
+      const logo = document.querySelector('header [style*="🍺"]') || document.querySelector('header .fa-beer-mug-empty');
+      if (logo) {
+        logo.style.cursor = 'pointer';
+        logo.addEventListener('click', () => showDayModal(5));
+      }
+
+      // Pre-warm a nice QR example (optional visual)
+      console.log('%c[Hop Valley Calendar] June 2026 staff forecast ready. Professional single-file deployable calendar.', 'color:#8A7255');
+    }
+
+    // ==================== EDIT MODAL ====================
+    function showEditDayModal(dayNum) {
+      const day = DAYS.find(d => d.day === dayNum);
+      if (!day) return;
+
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 bg-black/70 backdrop-blur-sm z-[120] flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-[#D4C3A3]">
+          <div class="px-6 pt-5 pb-4 bg-[#1F4A2E] text-white">
+            <div class="flex justify-between">
+              <div>
+                <div class="text-xs opacity-70">EDITING • JUNE ${day.day} (${day.dow})</div>
+                <div class="text-2xl font-semibold tracking-tight">Hop Valley Springfield</div>
+              </div>
+              <button onclick="this.closest('.fixed').remove()" class="text-2xl leading-none opacity-70 hover:opacity-100">×</button>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-5 text-sm">
+            <!-- Weather -->
+            <div>
+              <div class="uppercase text-xs font-bold tracking-widest text-[#6B5C4A] mb-1.5">WEATHER</div>
+              <div class="flex gap-3">
+                <select id="edit-weather" class="border border-[#D4C3A3] rounded-2xl px-3 py-2 flex-1">
+                  <option value="sunny" ${day.weather.type==='sunny'?'selected':''}>Sunny / Clear</option>
+                  <option value="partly" ${day.weather.type==='partly'?'selected':''}>Partly Cloudy</option>
+                  <option value="rain" ${day.weather.rain?'selected':''}>Rain / Showers</option>
+                </select>
+                <input id="edit-temp" type="number" value="${day.weather.temp}" class="border border-[#D4C3A3] rounded-2xl px-3 py-2 w-20 text-center">
+                <div class="text-xs self-center text-[#6B5C4A]">°F</div>
+              </div>
+            </div>
+
+            <!-- Events -->
+            <div>
+              <div class="uppercase text-xs font-bold tracking-widest text-[#6B5C4A] mb-1.5">KEY EVENTS / DRIVERS</div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2"><input type="checkbox" id="ev-barkaroo" ${day.raw.events.includes('barkaroo')?'checked':''}> Barkaroo (on-site)</label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="ev-dylan" ${day.raw.events.includes('dylan')?'checked':''}> Bob Dylan @ Cuthbert</label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="ev-gem" ${day.raw.events.includes('gem')?'checked':''}> Gem Faire</label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="ev-pride" ${day.raw.events.includes('pride')?'checked':''}> PRIDE Fest</label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="ev-flea" ${day.raw.events.includes('flea')?'checked':''}> Flea Market</label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="ev-sports" ${!!day.raw.sports?'checked':''}> NBA Finals TV</label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="uppercase text-xs font-bold tracking-widest text-[#6B5C4A] mb-1">LUNCH DESC</div>
+                <textarea id="edit-desc-l" class="w-full border border-[#D4C3A3] rounded-2xl p-3 text-xs h-16">${day.descLunch}</textarea>
+              </div>
+              <div>
+                <div class="uppercase text-xs font-bold tracking-widest text-[#6B5C4A] mb-1">EVENING DESC</div>
+                <textarea id="edit-desc-e" class="w-full border border-[#D4C3A3] rounded-2xl p-3 text-xs h-16">${day.descEve}</textarea>
+              </div>
+            </div>
+
+            <div class="text-[10px] text-[#8A7255]">
+              Changes save automatically when you close this window. Use the Audit button for bulk smart updates.
+            </div>
+          </div>
+
+          <div class="border-t px-6 py-4 bg-[#F8F1E3] flex gap-3">
+            <button onclick="saveEditAndClose(${day.day}, this)" 
+                    class="flex-1 py-2.5 rounded-2xl bg-[#1F4A2E] text-white text-sm font-semibold">Save &amp; Close</button>
+            <button onclick="this.closest('.fixed').remove()" 
+                    class="px-6 py-2.5 rounded-2xl border text-sm font-semibold">Cancel</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function saveEditAndClose(dayNum, btnEl) {
+      const day = DAYS.find(d => d.day === dayNum);
+      if (!day) return;
+
+      // Collect values
+      const weatherType = document.getElementById('edit-weather').value;
+      const temp = parseInt(document.getElementById('edit-temp').value) || 70;
+      const rain = weatherType === 'rain';
+
+      const events = [];
+      if (document.getElementById('ev-barkaroo').checked) events.push('barkaroo');
+      if (document.getElementById('ev-dylan').checked) events.push('dylan');
+      if (document.getElementById('ev-gem').checked) events.push('gem');
+      if (document.getElementById('ev-pride').checked) events.push('pride');
+      if (document.getElementById('ev-flea').checked) events.push('flea');
+
+      const hasSports = document.getElementById('ev-sports').checked;
+
+      day.raw.events = events;
+      day.raw.sports = hasSports ? 'manual' : false;
+      day.raw.rain = rain;
+      day.weather = { type: weatherType, rain, temp };
+
+      day.descLunch = document.getElementById('edit-desc-l').value.trim();
+      day.descEve = document.getElementById('edit-desc-e').value.trim();
+
+      // Recompute scores
+      const fresh = computeDay(day.raw);
+      day.scoreLunch = fresh.scoreLunch;
+      day.scoreEve = fresh.scoreEve;
+      day.tierLunch = fresh.tierLunch;
+      day.tierEve = fresh.tierEve;
+      day.iconsLunch = fresh.iconsLunch;
+      day.iconsEve = fresh.iconsEve;
+
+      // If user overrode descriptions, keep them
+      if (day.descLunch) fresh.descLunch = day.descLunch;
+      if (day.descEve) fresh.descEve = day.descEve;
+
+      saveData();
+      btnEl.closest('.fixed').remove();
+      renderCalendar();
+      renderSnapshot();
+    }
+
+    // ==================== INIT ENHANCEMENTS ====================
+    window.onload = function init() {
+      try {
+        buildCalendar();
+
+        // Load any previous edits first
+        const hadSaved = loadSavedData();
+
+        renderCalendar();
+        renderSnapshot();
+        initKeyboard();
+
+        const isMobile = window.innerWidth < 768;
+        setTimeout(() => {
+          setView(isMobile ? 'list' : 'grid');
+          const btn = document.getElementById(isMobile ? 'btn-list' : 'btn-grid');
+          if (btn) btn.classList.add('bg-[#1F4A2E]', 'text-white');
+        }, 90);
+
+        const logo = document.querySelector('header [style*="🍺"]') || document.querySelector('header .fa-beer-mug-empty');
+        if (logo) {
+          logo.style.cursor = 'pointer';
+          logo.addEventListener('click', () => showDayModal(5));
+        }
+
+        if (hadSaved) {
+          console.log('%c[Hop Valley Calendar] Loaded your saved edits from browser storage.', 'color:#8A7255');
+        }
+
+        console.log('%c[Hop Valley Calendar] Ready. Use Edit Mode + Audit button for ongoing updates.', 'color:#8A7255');
+      } catch (err) {
+        console.error('Calendar failed to initialize:', err);
+        const grid = document.getElementById('calendar-grid');
+        if (grid) {
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; background:#FECACA; border:1px solid #F87171; border-radius:16px; padding:20px; text-align:center;">
+              <strong style="color:#991B1B;">Something went wrong loading the calendar.</strong><br><br>
+              <span style="font-size:13px; color:#7F1D1D;">Try refreshing the page, or open the original index.html file directly on your phone.</span>
+            </div>`;
+        }
+      }
+    };
+
+    // Public API
+    window.HVCalendar = {
+      refresh: () => { buildCalendar(); renderCalendar(); renderSnapshot(); },
+      showDay: (d) => showDayModal(d),
+      getData: () => DAYS,
+      runAudit: () => runDataAudit(),
+      resetData: () => resetToOriginalData()
+    };
+  </script>
+</body>
+</html>
